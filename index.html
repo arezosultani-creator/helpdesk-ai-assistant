@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>AI IT Helpdesk Triage — Demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; }
+  h1 { font-size: 1.5rem; }
+  textarea { width: 100%; height: 100px; padding: 10px; font-size: 1rem; }
+  button { margin-top: 10px; padding: 10px 20px; font-size: 1rem; cursor: pointer; }
+  #result { margin-top: 20px; padding: 15px; background: #f5f5f5; border-radius: 8px; white-space: pre-wrap; }
+  select { margin-bottom: 10px; padding: 6px; }
+</style>
+</head>
+<body>
+  <h1>AI IT Helpdesk Triage — Demo</h1>
+  <p>Pick a sample ticket or write your own, then let Claude triage it.</p>
+  <select id="sampleSelect"><option value="">— choose a sample ticket —</option></select>
+  <textarea id="ticketText" placeholder="Describe the IT issue..."></textarea><br/>
+  <button onclick="triage()">Triage Ticket</button>
+  <div id="result"></div>
+
+<script>
+async function loadSamples() {
+  const res = await fetch('/api/tickets');
+  const tickets = await res.json();
+  const select = document.getElementById('sampleSelect');
+  tickets.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t.text;
+    opt.textContent = `#${t.id}: ${t.text}`;
+    select.appendChild(opt);
+  });
+  select.onchange = () => { document.getElementById('ticketText').value = select.value; };
+}
+
+async function triage() {
+  const ticketText = document.getElementById('ticketText').value;
+  const resultDiv = document.getElementById('result');
+  resultDiv.textContent = 'Triaging...';
+  const res = await fetch('/api/triage', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ticketText })
+  });
+  const data = await res.json();
+  resultDiv.textContent = JSON.stringify(data, null, 2);
+}
+
+loadSamples();
+</script>
+</body>
+</html>

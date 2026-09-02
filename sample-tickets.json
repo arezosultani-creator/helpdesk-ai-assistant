@@ -1,0 +1,7 @@
+[
+  { "id": 1, "text": "My laptop won't connect to the office WiFi, it keeps saying authentication failed." },
+  { "id": 2, "text": "I can't log into the shared drive, it says my account is locked." },
+  { "id": 3, "text": "Excel keeps crashing every time I open a file with more than 2 tabs." },
+  { "id": 4, "text": "New hire starting Monday needs a laptop and email account set up." },
+  { "id": 5, "text": "The printer on the 3rd floor is jammed and showing an error code E-42." }
+]
