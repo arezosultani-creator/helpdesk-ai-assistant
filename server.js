@@ -10,7 +10,8 @@ const path = require("path");
 
 const app = express();
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+// Serve the single-page front end
+app.get("/", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
 
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY, // set this in your environment, never commit it
